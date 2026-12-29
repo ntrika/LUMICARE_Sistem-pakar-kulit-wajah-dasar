@@ -1,0 +1,62 @@
+/* ==============================================================
+   03 - LOGIN & DAFTAR
+   Tampilan halaman masuk dan registrasi akun.
+   ============================================================== */
+
+/* ================= LOGIN & REGISTER SCREEN ================= */
+/* Pembungkus halaman login dan daftar (isi di tengah layar) */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* Kartu putih tempat form login/daftar */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 2.4rem 2.25rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Bagian atas kartu: logo dan teks sapaan */
+.auth-header {
+  text-align: center;
+  margin-bottom: 1.65rem;
+}
+
+.auth-subtitle {
+  margin-top: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+/* Teks "Belum punya akun? Daftar" di bawah form */
+.auth-switch-row {
+  margin-top: 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brand-pink);
+  font-weight: 700;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.auth-link-btn:hover {
+  text-decoration: underline;
+}
+

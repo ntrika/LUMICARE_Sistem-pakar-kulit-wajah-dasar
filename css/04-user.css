@@ -1,0 +1,512 @@
+/* ==============================================================
+   04 - HALAMAN USER
+   Navbar, Beranda, Periksa (2 langkah), Hasil Diagnosis, dan Profil.
+   ============================================================== */
+
+/* ================= USER SHELL & NAVBAR ================= */
+/* Kerangka halaman untuk user (navbar atas + isi) */
+.user-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar atas: logo, menu Beranda/Periksa/Profil, dan akun */
+.top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.navbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Kumpulan tombol menu navbar */
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--surface-subtle);
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+.nav-pill-item {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.nav-pill-item:hover {
+  color: var(--brand-pink);
+}
+
+.nav-pill-item.active {
+  background: var(--brand-pink);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.32);
+}
+
+.nav-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--brand-blush-soft);
+  border: 1px solid var(--border-pink);
+  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* Lingkaran inisial nama (contoh: huruf H) */
+.avatar-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9a8d4, #ec4899);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-circle.lg {
+  width: 88px;
+  height: 88px;
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #fbcfe8, #f472b6);
+  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
+  border: 4px solid #ffffff;
+}
+
+/* Area isi halaman user */
+.main-container {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+  flex: 1;
+}
+
+/* ================= BERANDA HERO ================= */
+/* Kartu besar di Beranda (gambar kiri, teks kanan) */
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 4rem 3.5rem;
+  margin-top: 1rem;
+  background: linear-gradient(135deg, #ffffff 60%, #fdf2f8 100%);
+}
+
+/* Kotak gambar di Beranda. Gambarnya diambil dari images/gambar1.png */
+.hero-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #fce7f3 0%, #e0f2fe 100%);
+  border-radius: 24px;
+  padding: 2.25rem;
+}
+
+/* Gambar di Beranda. Ganti gambarnya dengan menimpa file images/gambar1.png */
+.hero-illustration img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-content h1 {
+  font-size: 2.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 1.1rem;
+  color: var(--text-primary);
+}
+
+.hero-content p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 2.15rem;
+  max-width: 540px;
+}
+
+/* Kotak catatan medis di bawah Beranda */
+.disclaimer-banner {
+  margin-top: 2rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* ================= PERIKSA WIZARD ================= */
+/* Banner judul halaman Periksa (Langkah 1 dari 2) */
+.wizard-banner {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+  border: 1px solid #f9a8d4;
+  border-radius: var(--radius-lg);
+  padding: 1.65rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.wizard-banner h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--brand-espresso);
+}
+
+.wizard-banner p {
+  font-size: 0.92rem;
+  color: #6b3b4b;
+  margin-top: 0.2rem;
+}
+
+.wizard-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+/* Daftar kartu gejala */
+.symptom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Satu kartu gejala yang bisa diklik/dipilih */
+.symptom-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.symptom-card:hover {
+  border-color: #f472b6;
+  background: #fffafc;
+}
+
+.symptom-card.selected {
+  border-color: var(--brand-pink);
+  background: var(--brand-blush-soft);
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.1);
+}
+
+.symptom-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.symptom-card.selected .custom-checkbox {
+  background: var(--brand-pink);
+  border-color: var(--brand-pink);
+  color: #ffffff;
+}
+
+.symptom-code {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--brand-pink-hover);
+  background: var(--brand-blush);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  margin-right: 0.45rem;
+}
+
+.symptom-text {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+/* Step 2 CF Cards */
+/* Kartu langkah 2: memilih tingkat keyakinan */
+.cf-question-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.cf-prompt {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0.65rem 0 0.75rem;
+}
+
+.cf-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Tombol pilihan keyakinan (Sangat Yakin, Yakin, dst.) */
+.cf-pill-btn {
+  border: 1.5px solid transparent;
+  background: var(--brand-blush);
+  color: var(--brand-espresso);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.cf-pill-btn:hover {
+  background: #fbcfe8;
+}
+
+.cf-pill-btn.active {
+  background: var(--brand-pink);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+}
+
+/* Bar bawah berisi tombol Lanjut / Sebelumnya */
+.wizard-footer-bar {
+  position: sticky;
+  bottom: 1rem;
+  margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ================= HASIL DIAGNOSIS ================= */
+/* Susunan dua kolom di halaman Hasil Diagnosis */
+.result-bento {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.result-primary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(160deg, #ffffff 55%, #fdf2f8 100%);
+}
+
+/* Lingkaran persentase keyakinan (CF) */
+.cf-gauge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.saran-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+/* Kartu saran kandungan/tindakan */
+.saran-item-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.saran-item-card.medical-alert {
+  background: var(--danger-bg);
+  border: 1.5px solid #fca5a5;
+  flex-direction: column;
+}
+
+.saran-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--brand-blush);
+  color: var(--brand-pink-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Ukuran ikon SVG di dalam kotak ikon */
+.saran-icon-box svg {
+  width: 20px;
+  height: 20px;
+}
+
+.other-cf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+/* Baris batang persentase untuk kondisi lain */
+.cf-bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 68px;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.86rem;
+}
+
+.cf-bar-track {
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.cf-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f472b6, #ec4899);
+  border-radius: var(--radius-pill);
+}
+
+/* ================= PROFILE SPLIT LAYOUT ================= */
+/* Kotak identitas di halaman Profil */
+.profile-header-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Dua kolom di form Edit Profil */
+.profile-edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.section-heading-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.icon-square {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.icon-square.pink {
+  background: var(--brand-blush);
+  color: var(--brand-pink-hover);
+}
+
+.icon-square.sky {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.icon-square svg {
+  width: 18px;
+  height: 18px;
+}

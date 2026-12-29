@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumiCare - Sistem Pakar Identifikasi Jenis Penyakit Wajah</title>
+
+  <!-- Font dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS: urutan penting, yang dasar dimuat lebih dulu -->
+  <link rel="stylesheet" href="css/01-dasar.css" />
+  <link rel="stylesheet" href="css/02-komponen.css" />
+  <link rel="stylesheet" href="css/03-auth.css" />
+  <link rel="stylesheet" href="css/04-user.css" />
+  <link rel="stylesheet" href="css/05-admin.css" />
+  <link rel="stylesheet" href="css/06-modal-toast.css" />
+  <link rel="stylesheet" href="css/07-responsif.css" />
+</head>
+<body>
+  <!-- Seluruh halaman digambar oleh JavaScript ke dalam 3 kotak kosong ini -->
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-container"></div>
+
+  <!-- JavaScript: urutan = data -> fungsi bantu -> halaman -> router -> mulai -->
+  <!-- 1. Data & pengaturan -->
+  <script src="js/config.js"></script>
+
+  <!-- 2. Inti aplikasi (koneksi, perhitungan, fungsi bantu) -->
+  <script src="js/core/ikon.js"></script>
+  <script src="js/core/helper.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/inferensi.js"></script>
+  <script src="js/core/error-koneksi.js"></script>
+
+  <!-- 3. Login & Daftar -->
+  <script src="js/auth/auth.js"></script>
+
+  <!-- 4. Halaman User -->
+  <script src="js/user/navbar.js"></script>
+  <script src="js/user/beranda.js"></script>
+  <script src="js/user/periksa.js"></script>
+  <script src="js/user/hasil.js"></script>
+  <script src="js/user/profil.js"></script>
+
+  <!-- 5. Halaman Admin -->
+  <script src="js/admin/layout.js"></script>
+  <script src="js/admin/dashboard.js"></script>
+  <script src="js/admin/gejala.js"></script>
+  <script src="js/admin/penyakit.js"></script>
+  <script src="js/admin/aturan.js"></script>
+  <script src="js/admin/saran.js"></script>
+  <script src="js/admin/pengguna.js"></script>
+  <script src="js/admin/profil-admin.js"></script>
+
+  <!-- 6. Pengatur halaman (router) dan titik mulai -->
+  <script src="js/core/router.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+/* ==============================================================
+   02 - KOMPONEN
+   Bagian yang dipakai berulang di semua halaman: logo, tombol, label, form, kartu, tabel.
+   ============================================================== */
+
+/* Brand Wordmark */
+/* Logo teks "LumiCare" (Lumi = cokelat, Care = pink) */
+.brand-wordmark {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.brand-wordmark .lumi {
+  color: var(--brand-espresso);
+}
+
+.brand-wordmark .care {
+  color: var(--brand-pink);
+}
+
+.brand-wordmark.large {
+  font-size: 2.25rem;
+}
+
+/* Buttons */
+/* Tombol dasar. Varian warna ada di bawah: btn-primary, btn-secondary, dst. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tombol utama (pink) */
+.btn-primary {
+  background: var(--brand-pink);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(236, 72, 153, 0.45);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-pink-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -4px rgba(236, 72, 153, 0.55);
+}
+
+/* Tombol sekunder (putih, garis tipis) */
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--brand-pink);
+  color: var(--brand-pink);
+  background: var(--brand-blush-soft);
+}
+
+/* Tombol lembut (pink muda) */
+.btn-soft {
+  background: var(--brand-blush);
+  color: var(--brand-pink-hover);
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: #fbcfe8;
+}
+
+/* Tombol tanpa latar */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.5rem 0.9rem;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--brand-pink);
+}
+
+/* Tombol bahaya (merah), dipakai untuk Hapus */
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(220, 38, 38, 0.4);
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Ukuran tombol: sm = kecil, xs = sangat kecil */
+.btn-sm {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.btn-xs {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.76rem;
+  border-radius: 8px;
+}
+
+/* Badges & Pills */
+/* Label kecil berbentuk pil. Warna: pink, sky, emerald, amber, danger, neutral */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-pink {
+  background: var(--brand-blush);
+  color: var(--brand-pink-hover);
+}
+
+.badge-sky {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.badge-emerald {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-amber {
+  background: var(--warning-bg);
+  color: #b45309;
+}
+
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-neutral {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+/* Forms */
+/* Satu blok isian form (label + kotak input) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-label .req {
+  color: var(--brand-pink);
+}
+
+.form-hint {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper .form-control {
+  padding-right: 2.85rem;
+}
+
+/* Kotak input, textarea, dan select */
+.form-control {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: all var(--transition);
+}
+
+.form-control.pill {
+  border-radius: var(--radius-pill);
+  padding: 0.78rem 1.2rem;
+}
+
+.input-wrapper .form-control.pill {
+  padding-right: 2.95rem;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.12);
+}
+
+/* Tombol ikon mata untuk tampil/sembunyi kata sandi */
+.input-eye-btn {
+  position: absolute;
+  right: 0.85rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  transition: color var(--transition), background var(--transition);
+}
+
+.input-eye-btn:hover {
+  color: var(--brand-pink);
+  background: rgba(236, 72, 153, 0.08);
+}
+
+.input-eye-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Cards */
+/* Kotak putih dengan bayangan, dipakai di hampir semua halaman */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.75rem;
+}
+
+.card-compact {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+}
+
+/* ================= TABLES ================= */
+/* Pembungkus tabel supaya bisa digeser di layar kecil */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* Gaya tabel data */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+thead th {
+  background: #f8fafc;
+  color: var(--text-secondary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #fffafc;
+}
